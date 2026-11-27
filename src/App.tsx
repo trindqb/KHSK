@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import { ScrollProgressBar } from './components/AppleMotion';
 import { Navbar } from './components/Navbar';
@@ -8,11 +8,9 @@ import { StudyGuideSection } from './components/StudyGuideSection';
 import { StrokeCampaignSection } from './components/StrokeCampaignSection';
 import { OralAndCommunitySection } from './components/OralAndCommunitySection';
 import { Footer } from './components/Footer';
-import { ChatBubble } from './components/ChatBubble';
+import { ChatBubble, openNotebookLMChat } from './components/ChatBubble';
 
 export default function App() {
-  const [chatOpen, setChatOpen] = useState(false);
-
   // Initialize Apple-like silky smooth momentum scrolling via Lenis
   useEffect(() => {
     const lenis = new Lenis({
@@ -38,10 +36,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <ScrollProgressBar />
-      <Navbar onOpenChat={() => setChatOpen(true)} />
+      <Navbar onOpenChat={openNotebookLMChat} />
 
       <main>
-        <HeroSection onOpenChat={() => setChatOpen(true)} />
+        <HeroSection onOpenChat={openNotebookLMChat} />
         <FirstAidSection />
         <StudyGuideSection />
         <StrokeCampaignSection />
@@ -49,7 +47,7 @@ export default function App() {
       </main>
 
       <Footer />
-      <ChatBubble isOpen={chatOpen} onToggle={setChatOpen} />
+      <ChatBubble />
     </div>
   );
 }
