@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* GDU Brand Color System */
+  --color-gdu-navy: #003B73;
+  --color-gdu-navy-deep: #061A36;
+  --color-gdu-navy-light: #16599A;
+  --color-gdu-red: #D71920;
+  --color-gdu-red-bright: #EF2B32;
+  --color-gdu-orange: #F26522;
+  --color-gdu-ice: #F4F7FB;
+  --color-gdu-surface: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto; /* Controlled smoothly by Lenis */
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #0b172a;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Apple-style refined glassmorphism */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-glass-dark {
+  background: rgba(6, 26, 54, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Subtle dot grid for clinical precision */
+.clinical-grid {
+  background-image: radial-gradient(rgba(0, 59, 115, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.clinical-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f7fb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 59, 115, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 59, 115, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
