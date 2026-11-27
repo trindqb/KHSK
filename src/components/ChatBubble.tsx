@@ -1,12 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  MessageCircle,
   X,
   Send,
-  Sparkles,
-  Bot,
+  Stethoscope,
   ArrowUpRight,
+  Clock,
 } from 'lucide-react';
 
 interface ChatMessage {
@@ -29,7 +28,7 @@ const QUICK_PROMPTS = [
   'Cách chải răng Bass 45° đúng chuẩn?',
 ];
 
-function generateMentorReply(input: string): {
+function generateDoctorReply(input: string): {
   text: string;
   actionLink?: { label: string; href: string };
 } {
@@ -85,7 +84,7 @@ function generateMentorReply(input: string): {
   }
 
   return {
-    text: 'Chào bạn sinh viên GDU! Mình là Trợ lý Cố vấn Học tập & Sức khỏe Khoa KHSK. Bạn có thể hỏi mình về:\n• Cách học tốt Răng Hàm Mặt, Điều dưỡng, Phục hồi chức năng\n• Mẹo thi thực hành OSCE & Active Recall\n• Sơ cứu khẩn cấp (CPR, Heimlich, bỏng, cầm máu)\n• Phòng chống đột quỵ B.E.F.A.S.T & chăm sóc răng miệng.',
+    text: 'Chào bạn sinh viên GDU! Bác sĩ 24/7 luôn sẵn sàng đồng hành cùng bạn. Bạn có thể hỏi ngay về:\n• Cách học tốt Răng Hàm Mặt, Điều dưỡng, Phục hồi chức năng\n• Mẹo thi thực hành OSCE & Active Recall\n• Sơ cứu khẩn cấp (CPR, Heimlich, bỏng, cầm máu)\n• Phòng chống đột quỵ B.E.F.A.S.T & chăm sóc răng miệng.',
   };
 }
 
@@ -94,7 +93,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ isOpen, onToggle }) => {
     {
       id: 'welcome',
       role: 'bot',
-      text: 'Xin chào sinh viên Đại học Gia Định (GDU)! Mình là Trợ lý Cố vấn Học tập & Sức khỏe. Bạn muốn hỏi về phương pháp học môn chuyên ngành, sơ cứu khẩn cấp hay phòng chống đột quỵ?',
+      text: 'Xin chào sinh viên Đại học Gia Định (GDU)! Mình là Bác sĩ 24/7 — sẵn sàng giải đáp về phương pháp học chuyên ngành KHSK, sơ cứu khẩn cấp và chăm sóc sức khỏe.',
     },
   ]);
   const [input, setInput] = useState('');
@@ -120,7 +119,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ isOpen, onToggle }) => {
     setIsTyping(true);
 
     setTimeout(() => {
-      const reply = generateMentorReply(trimmed);
+      const reply = generateDoctorReply(trimmed);
       setMessages((prev) => [
         ...prev,
         {
@@ -160,23 +159,25 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ isOpen, onToggle }) => {
             <div className="px-5 py-4 bg-gradient-to-r from-[#061A36] via-[#003B73] to-[#0A4D8C] text-white flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-white" />
+                  <Stethoscope className="w-5 h-5 text-white" />
                   <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#003B73]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h4 className="font-display font-bold text-sm">GDU Health Mentor</h4>
-                    <Sparkles className="w-3.5 h-3.5 text-[#ff8589]" />
+                    <h4 className="font-display font-bold text-sm">Bác sĩ 24/7</h4>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200">
+                      <Clock className="w-2.5 h-2.5" /> Trực tuyến
+                    </span>
                   </div>
                   <p className="text-[11px] text-blue-100/80">
-                    Tư vấn học tập KHSK • Sơ cứu • Sức khỏe
+                    Tư vấn học tập KHSK • Sơ cứu • Sức khỏe GDU
                   </p>
                 </div>
               </div>
 
               <button
                 onClick={() => onToggle(false)}
-                aria-label="Đóng hộp chat"
+                aria-label="Đóng hộp chat Bác sĩ 24/7"
                 className="p-1.5 rounded-xl hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -245,7 +246,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ isOpen, onToggle }) => {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Nhập câu hỏi về môn học, sơ cứu, đột quỵ..."
+                placeholder="Hỏi Bác sĩ 24/7 về môn học, sơ cứu, đột quỵ..."
                 className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#F4F7FB] text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#003B73]/30"
               />
               <button
@@ -266,7 +267,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ isOpen, onToggle }) => {
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         onClick={() => onToggle(!isOpen)}
-        aria-label={isOpen ? 'Đóng trợ lý tư vấn' : 'Mở trợ lý tư vấn GDU'}
+        aria-label={isOpen ? 'Đóng Bác sĩ 24/7' : 'Mở Bác sĩ 24/7'}
         className="relative group flex items-center gap-2.5 pl-4 pr-4 py-3.5 rounded-full bg-gradient-to-r from-[#003B73] to-[#061A36] text-white shadow-[0_14px_35px_rgba(0,59,115,0.4)] border border-white/15 cursor-pointer"
       >
         {!isOpen && (
@@ -280,9 +281,9 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({ isOpen, onToggle }) => {
           <X className="w-5 h-5" />
         ) : (
           <>
-            <MessageCircle className="w-5 h-5 text-[#ff8589]" />
+            <Stethoscope className="w-5 h-5 text-[#ff8589]" />
             <span className="hidden sm:inline font-display font-bold text-xs tracking-wide">
-              Hỏi GDU Mentor
+              Bác sĩ 24/7
             </span>
           </>
         )}

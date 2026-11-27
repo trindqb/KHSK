@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
                 : 'bg-white text-[#003B73] hover:bg-blue-50'
             }`}
           >
-            Hỏi cố vấn AI
+            Bác sĩ 24/7
           </button>
         </div>
 
@@ -164,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
                   }}
                   className="flex-1 py-2.5 rounded-xl bg-[#003B73] text-white text-xs font-bold"
                 >
-                  Cố vấn học tập AI
+                  Bác sĩ 24/7
                 </button>
               </div>
             </div>

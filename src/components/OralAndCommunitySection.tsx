@@ -35,40 +35,67 @@ export const OralAndCommunitySection: React.FC = () => {
           </p>
         </AppleReveal>
 
-        {/* Oral Care Cards */}
-        <div className="mt-12 grid lg:grid-cols-3 gap-6">
-          {ORAL_CARE_RULES.map((rule, idx) => (
-            <AppleReveal key={rule.id} delay={idx * 0.08}>
-              <div className="h-full p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/85 shadow-[0_12px_36px_rgba(0,59,115,0.05)] hover:shadow-[0_18px_48px_rgba(0,59,115,0.1)] hover:border-[#003B73]/30 transition-all duration-300 flex flex-col">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="px-3 py-1 rounded-full bg-[#003B73]/8 text-[#003B73] text-[11px] font-bold uppercase tracking-wider">
+        {/* Oral Care Visual Feature + 3 Rule Cards */}
+        <AppleReveal delay={0.06} className="mt-10 grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5 relative rounded-3xl overflow-hidden border border-slate-200/85 shadow-[0_14px_40px_rgba(0,59,115,0.08)] bg-white flex flex-col">
+            <div className="relative aspect-[4/3] lg:flex-1 overflow-hidden">
+              <img
+                src="/images/oral-care-bass.jpg"
+                alt="Kỹ thuật chải răng Bass cải tiến 45 độ chuẩn Nha khoa"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#003B73]/90 text-white text-[11px] font-bold backdrop-blur-md">
+                Minh họa chuẩn Nha khoa • Góc 45°
+              </div>
+            </div>
+            <div className="p-5 bg-gradient-to-r from-[#003B73] to-[#061A36] text-white flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">
+                  Quy tắc vàng chăm sóc răng miệng
+                </p>
+                <p className="font-display font-bold text-base mt-0.5">
+                  Chải răng Bass 45° + Chỉ nha khoa
+                </p>
+              </div>
+              <div className="px-3.5 py-2 rounded-xl bg-[#D71920] text-white font-display font-extrabold text-sm shrink-0">
+                2–2–2
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+            {ORAL_CARE_RULES.map((rule) => (
+              <div
+                key={rule.id}
+                className="h-full p-5 rounded-3xl bg-white border border-slate-200/85 shadow-[0_10px_30px_rgba(0,59,115,0.05)] hover:shadow-[0_16px_40px_rgba(0,59,115,0.1)] hover:border-[#003B73]/30 transition-all duration-300 flex flex-col"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2.5 py-1 rounded-full bg-[#003B73]/8 text-[#003B73] text-[10px] font-bold uppercase tracking-wider">
                     {rule.badge}
                   </span>
-                  <Sparkles className="w-4 h-4 text-[#D71920]" />
+                  <Sparkles className="w-4 h-4 text-[#D71920] shrink-0" />
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-[#061A36] leading-snug">
+                <h3 className="font-display font-bold text-base text-[#061A36] leading-snug">
                   {rule.title}
                 </h3>
-                <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                  {rule.description}
-                </p>
 
-                <ul className="mt-5 pt-5 border-t border-slate-100 space-y-2.5 flex-1">
+                <ul className="mt-4 pt-3 border-t border-slate-100 space-y-2 flex-1">
                   {rule.highlights.map((item) => (
                     <li
                       key={item}
-                      className="text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2.5"
+                      className="text-xs text-slate-700 leading-relaxed flex items-start gap-2"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#D71920] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D71920] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            </AppleReveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </AppleReveal>
 
         {/* Highlight Banner: Oral Health <-> Systemic Health */}
         <AppleReveal delay={0.12} className="mt-8">

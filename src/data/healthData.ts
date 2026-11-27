@@ -5,6 +5,8 @@ export interface FirstAidGuide {
   urgency: 'Khẩn cấp tối đa' | 'Xử trí nhanh' | 'Chăm sóc ban đầu';
   goldenTime: string;
   iconName: 'HeartPulse' | 'Wind' | 'Flame' | 'Droplets' | 'ThermometerSun' | 'Bone';
+  image: string;
+  imageCaption: string;
   summary: string;
   steps: { step: string; detail: string }[];
   donts: string[];
@@ -72,200 +74,134 @@ export const FIRST_AID_GUIDES: FirstAidGuide[] = [
   {
     id: 'cpr',
     title: 'Ép tim ngoài lồng ngực (CPR)',
-    subtitle: 'Xử trí ngừng tim – ngừng thở theo chuẩn AHA',
+    subtitle: 'Ngừng tim – ngừng thở chuẩn AHA',
     urgency: 'Khẩn cấp tối đa',
     goldenTime: '0 – 4 phút đầu',
     iconName: 'HeartPulse',
-    summary:
-      'Mỗi phút chậm trễ ép tim làm giảm 7–10% cơ hội sống sót. Thực hiện đúng tần số 100–120 lần/phút giúp duy trì tưới máu não và tim.',
+    image: '/images/firstaid-cpr.jpg',
+    imageCaption: 'Đặt 2 tay chồng nhau giữa ngực, cánh tay thẳng, ấn sâu 5–6 cm (100–120 nhịp/phút)',
+    summary: 'Duy trì tuần hoàn não bằng tỷ lệ 30 ép tim : 2 thổi ngạt.',
     steps: [
-      {
-        step: 'Kiểm tra an toàn & đáp ứng',
-        detail: 'Đảm bảo hiện trường an toàn, vỗ vai gọi lớn nạn nhân. Kiểm tra thở trong tối đa 10 giây.',
-      },
-      {
-        step: 'Gọi cấp cứu 115 & lấy AED',
-        detail: 'Chỉ định cụ thể 1 người gần nhất gọi 115 và tìm máy khử rung tim tự động (AED) nếu có.',
-      },
-      {
-        step: 'Ép tim tỷ lệ 30:2',
-        detail: 'Đặt gót bàn tay ở 1/2 dưới xương ức, ấn sâu 5–6 cm, tần số 100–120 nhịp/phút, để lồng ngực nở hoàn toàn.',
-      },
-      {
-        step: 'Thổi ngạt & duy trì liên tục',
-        detail: 'Ngửa đầu – nâng cằm, thổi 2 nhịp (mỗi nhịp 1 giây). Tiếp tục cho đến khi có nhịp thở hoặc đội 115 tiếp quản.',
-      },
+      { step: 'Gọi 115 & kiểm tra thở', detail: 'Vỗ vai gọi lớn, kiểm tra thở tối đa 10 giây.' },
+      { step: 'Đặt tay giữa ngực', detail: 'Gót bàn tay ở 1/2 dưới xương ức, khóa khuỷu tay thẳng.' },
+      { step: 'Ép tim 30 nhịp', detail: 'Ấn sâu 5–6 cm, tần số 100–120 nhịp/phút.' },
+      { step: 'Thổi ngạt 2 nhịp', detail: 'Ngửa đầu – nâng cằm, duy trì đến khi 115 tới.' },
     ],
     donts: [
-      'Không chần chừ kiểm tra mạch quá 10 giây nếu không chuyên.',
-      'Không ấn lệch sang vùng mỏm kiếm xương ức gây tổn thương gan.',
+      'Không ấn lệch xuống vùng bụng / mỏm kiếm.',
+      'Không gián đoạn ép tim quá 10 giây.',
     ],
-    callout: 'Tần số chuẩn: 100 – 120 nhịp/phút (tương đương nhịp bài hát "Stayin’ Alive").',
+    callout: 'Nhịp chuẩn: 100 – 120 lần/phút (bật bộ đếm nhịp 110 BPM để tập ngay).',
   },
   {
     id: 'heimlich',
     title: 'Nghiệm pháp Heimlich',
-    subtitle: 'Xử trí hóc dị vật đường thở',
+    subtitle: 'Hóc dị vật đường thở',
     urgency: 'Khẩn cấp tối đa',
     goldenTime: 'Ngay lập tức',
     iconName: 'Wind',
-    summary:
-      'Khi nạn nhân không thể ho, nói chuyện hoặc đưa tay ôm cổ (dấu hiệu nghẹt thở), cần tạo áp lực đẩy dị vật ra ngoài ngay lập tức.',
+    image: '/images/firstaid-heimlich.jpg',
+    imageCaption: 'Đứng sau lưng, nắm tay trên rốn – dưới mũi ức, giật mạnh vào trong và lên trên',
+    summary: 'Tạo áp lực đẩy dị vật bật ra ngoài khi nạn nhân không thể ho hoặc nói.',
     steps: [
-      {
-        step: 'Đánh giá mức độ tắc nghẽn',
-        detail: 'Nếu nạn nhân còn ho mạnh được, khuyến khích ho tiếp. Nếu không phát ra tiếng, can thiệp ngay.',
-      },
-      {
-        step: 'Vỗ lưng 5 lần',
-        detail: 'Đứng hơi chếch bên, cho nạn nhân cúi người về trước, dùng gót bàn tay vỗ mạnh 5 cái giữa 2 xương bả vai.',
-      },
-      {
-        step: 'Ép bụng 5 lần (Heimlich)',
-        detail: 'Đứng sau lưng, vòng tay ôm eo, đặt nắm tay trên rốn – dưới mũi ức, giật mạnh theo hướng vào trong và lên trên.',
-      },
-      {
-        step: 'Luân phiên 5 – 5',
-        detail: 'Lặp lại 5 vỗ lưng – 5 ép bụng đến khi dị vật bật ra. Nếu bất tỉnh, đặt nằm ngửa và tiến hành CPR.',
-      },
+      { step: 'Nhận biết nghẹt thở', detail: 'Nạn nhân ôm cổ, không nói hoặc ho ra tiếng.' },
+      { step: 'Vỗ lưng 5 cái', detail: 'Cúi người về trước, vỗ mạnh giữa 2 bả vai.' },
+      { step: 'Ép bụng 5 lần', detail: 'Ôm eo từ phía sau, giật mạnh vào trong – lên trên.' },
+      { step: 'Luân phiên 5 – 5', detail: 'Lặp lại đến khi dị vật ra ngoài; bất tỉnh thì CPR.' },
     ],
     donts: [
-      'Không dùng ngón tay móc mù vào họng vì dễ đẩy dị vật sâu hơn.',
-      'Không ép bụng ở phụ nữ có thai lớn hoặc người béo phì (chuyển sang ép ngực).',
+      'Không móc mù tay vào họng.',
+      'Không ép bụng thai phụ lớn (chuyển ép ngực).',
     ],
-    callout: 'Trẻ dưới 1 tuổi: đặt trẻ nằm sấp dọc cẳng tay, vỗ lưng 5 cái – ấn ngực 5 cái bằng 2 ngón tay.',
+    callout: 'Trẻ < 1 tuổi: nằm sấp dọc cẳng tay, vỗ lưng 5 cái – ấn ngực 5 cái.',
   },
   {
     id: 'burn',
-    title: 'Sơ cứu Bỏng nhiệt & Nước sôi',
-    subtitle: 'Giảm tổn thương mô và phòng ngừa nhiễm trùng',
+    title: 'Sơ cứu Bỏng nhiệt',
+    subtitle: 'Làm mát & bảo vệ mô da',
     urgency: 'Xử trí nhanh',
-    goldenTime: 'Trong 20 phút đầu',
+    goldenTime: '20 phút đầu',
     iconName: 'Flame',
-    summary:
-      'Làm mát kịp thời bằng nước sạch mát giúp ngăn nhiệt tiếp tục phá hủy lớp trung bì và giảm đau rõ rệt.',
+    image: '/images/firstaid-burn.jpg',
+    imageCaption: 'Xả nước mát sạch (16–20°C) nhẹ nhàng liên tục 15–20 phút rồi phủ gạc vô khuẩn',
+    summary: 'Làm mát bằng nước sạch giúp chặn tổn thương sâu và giảm đau nhanh.',
     steps: [
-      {
-        step: 'Tách nguồn gây bỏng',
-        detail: 'Nhanh chóng đưa nạn nhân rời khỏi nguồn nhiệt, tháo nhẹ trang sức, đồng hồ trước khi vùng bỏng sưng nề.',
-      },
-      {
-        step: 'Làm mát 15–20 phút',
-        detail: 'Xả nhẹ nhàng nước mát sạch (16–20°C) lên vùng bỏng. Giữ ấm phần cơ thể còn lại.',
-      },
-      {
-        step: 'Che phủ vô khuẩn',
-        detail: 'Dùng gạc vô khuẩn hoặc màng bọc thực phẩm sạch phủ lỏng lên vết bỏng để hạn chế nhiễm khuẩn.',
-      },
-      {
-        step: 'Đánh giá chuyển viện',
-        detail: 'Chuyển cơ sở y tế ngay nếu bỏng vùng mặt, cổ, bàn tay, bộ phận sinh dục hoặc diện tích > 10% cơ thể.',
-      },
+      { step: 'Tách nguồn nhiệt', detail: 'Tháo nhẹ nhẫn, đồng hồ trước khi vùng bỏng sưng.' },
+      { step: 'Xả nước mát 15–20 phút', detail: 'Dùng nước sạch mát chảy nhẹ lên vết bỏng.' },
+      { step: 'Phủ gạc vô khuẩn', detail: 'Che lỏng bằng gạc sạch hoặc màng bọc thực phẩm.' },
+      { step: 'Chuyển cơ sở y tế', detail: 'Nếu bỏng mặt, tay, diện rộng > 10% hoặc bỏng sâu.' },
     ],
     donts: [
-      'Tuyệt đối không chườm nước đá trực tiếp (gây bỏng lạnh hoại tử).',
-      'Không bôi kem đánh răng, nước mắm, mỡ trăn hay chọc vỡ bọng nước.',
+      'Không chườm đá trực tiếp gây bỏng lạnh.',
+      'Không bôi kem đánh răng, nước mắm hay chọc vỡ bọng nước.',
     ],
-    callout: 'Nước sạch mát 15–20 phút là "thuốc sơ cứu" hiệu quả nhất cho bỏng nhiệt.',
+    callout: 'Nước mát sạch 15–20 phút là biện pháp sơ cứu bỏng hiệu quả nhất.',
   },
   {
     id: 'bleeding',
     title: 'Cầm máu vết thương hở',
-    subtitle: 'Kiểm soát mất máu cấp và phòng sốc giảm thể tích',
+    subtitle: 'Kiểm soát mất máu cấp',
     urgency: 'Khẩn cấp tối đa',
-    goldenTime: 'Trong 3 phút đầu',
+    goldenTime: '3 phút đầu',
     iconName: 'Droplets',
-    summary:
-      'Ép trực tiếp lên vết thương là biện pháp cầm máu đầu tay an toàn, nhanh chóng và hiệu quả nhất trong sơ cứu tại hiện trường.',
+    image: '/images/firstaid-bleeding.jpg',
+    imageCaption: 'Đeo găng tay, dùng gạc sạch ép trực tiếp chắc và liên tục lên vết thương',
+    summary: 'Ép trực tiếp bằng gạc sạch là cách cầm máu an toàn và nhanh nhất.',
     steps: [
-      {
-        step: 'Bảo hộ & bộc lộ vết thương',
-        detail: 'Đeo găng tay y tế (nếu có), xác định chính xác vị trí đang chảy máu.',
-      },
-      {
-        step: 'Ép trực tiếp liên tục',
-        detail: 'Dùng gạc sạch hoặc vải sạch ấn mạnh trực tiếp lên vết thương liên tục ít nhất 10 phút.',
-      },
-      {
-        step: 'Băng ép cố định',
-        detail: 'Nếu máu thấm qua lớp gạc đầu, đặt thêm gạc mới chồng lên trên và băng ép chặt vừa phải, không tháo lớp cũ.',
-      },
-      {
-        step: 'Theo dõi dấu hiệu sốc',
-        detail: 'Cho nạn nhân nằm đầu thấp, giữ ấm, theo dõi tri giác, da niêm nhợt nhạt và gọi 115 nếu máu phun thành tia.',
-      },
+      { step: 'Bảo hộ & bộc lộ', detail: 'Đeo găng y tế, xác định đúng điểm chảy máu.' },
+      { step: 'Ép trực tiếp 10 phút', detail: 'Ấn chắc gạc sạch trực tiếp lên vết thương.' },
+      { step: 'Băng ép cố định', detail: 'Máu thấm thì đặt thêm gạc chồng lên, không tháo lớp cũ.' },
+      { step: 'Phòng sốc mất máu', detail: 'Nằm đầu thấp, giữ ấm, gọi 115 nếu máu phun tia.' },
     ],
     donts: [
-      'Không rút dị vật lớn (dao, mảnh kính) đang cắm sâu trong vết thương.',
-      'Không tự ý đặt garo nếu máu vẫn kiểm soát được bằng ép trực tiếp.',
+      'Không rút dị vật lớn đang cắm trong vết thương.',
+      'Không tự ý garo khi ép trực tiếp vẫn cầm được máu.',
     ],
-    callout: 'Nếu buộc phải đặt garo do chảy máu động mạch ồ ạt, ghi rõ giờ đặt lên trán hoặc băng của nạn nhân.',
+    callout: 'Nếu bắt buộc garo động mạch, ghi rõ giờ đặt garo lên trán hoặc băng.',
   },
   {
     id: 'heatstroke',
     title: 'Sơ cứu Ngất & Sốc nhiệt',
-    subtitle: 'Xử trí tụt huyết áp tư thế và say nắng học đường',
+    subtitle: 'Hồi phục tuần hoàn não',
     urgency: 'Xử trí nhanh',
     goldenTime: '5 – 10 phút đầu',
     iconName: 'ThermometerSun',
-    summary:
-      'Thường gặp ở sinh viên khi đứng lâu dưới nắng, thiếu ngủ hoặc bỏ bữa sáng. Xử trí đúng giúp phục hồi tuần hoàn não nhanh chóng.',
+    image: '/images/firstaid-heatstroke.jpg',
+    imageCaption: 'Nằm nơi thoáng mát, kê cao 2 chân 20–30 cm và chườm mát cổ, nách, bẹn',
+    summary: 'Tư thế kê cao chân kết hợp làm mát giúp máu về não nhanh chóng.',
     steps: [
-      {
-        step: 'Đưa vào nơi thoáng mát',
-        detail: 'Tránh tụ tập đông người xung quanh, nới lỏng cổ áo, thắt lưng, tháo khẩu trang.',
-      },
-      {
-        step: 'Tư thế nằm đầu thấp, kê cao chân',
-        detail: 'Nếu nạn nhân thở bình thường, kê hai chân cao khoảng 20–30 cm để tăng lượng máu hồi lưu về não.',
-      },
-      {
-        step: 'Hạ thân nhiệt nếu sốc nhiệt',
-        detail: 'Chườm mát vùng cổ, nách, bẹn bằng khăn ướt và quạt mát liên tục.',
-      },
-      {
-        step: 'Bù nước khi tỉnh hẳn',
-        detail: 'Chỉ cho uống từng ngụm nhỏ nước lọc hoặc Oresol khi nạn nhân đã hoàn toàn tỉnh táo.',
-      },
+      { step: 'Đưa vào bóng mát', detail: 'Nới lỏng cổ áo, thắt lưng, tránh đám đông vây quanh.' },
+      { step: 'Kê cao chân 20–30 cm', detail: 'Nằm ngửa đầu thấp để tăng máu hồi lưu về não.' },
+      { step: 'Chườm mát hạ nhiệt', detail: 'Khăn mát đắp vùng cổ, trán, nách, bẹn & quạt nhẹ.' },
+      { step: 'Bù nước khi tỉnh hẳn', detail: 'Chỉ uống từng ngụm nước hoặc Oresol khi hoàn toàn tỉnh.' },
     ],
     donts: [
-      'Không đổ nước hoặc thuốc vào miệng khi nạn nhân còn lơ mơ/bất tỉnh.',
-      'Không để nạn nhân đứng dậy quá nhanh ngay sau khi tỉnh.',
+      'Không đổ nước vào miệng khi nạn nhân còn lơ mơ.',
+      'Không để đứng bật dậy ngay sau khi vừa tỉnh.',
     ],
-    callout: 'Nếu nạn nhân bất tỉnh quá 1–2 phút hoặc co giật, đặt tư thế nằm nghiêng an toàn và gọi 115.',
+    callout: 'Bất tỉnh > 1–2 phút hoặc co giật: đặt nằm nghiêng an toàn & gọi 115.',
   },
   {
     id: 'fracture',
-    title: 'Cố định Gãy xương & Chấn thương',
-    subtitle: 'Bất động đúng trục, giảm đau và tránh di lệch mạch máu',
+    title: 'Cố định Gãy xương',
+    subtitle: 'Bất động qua 2 khớp',
     urgency: 'Chăm sóc ban đầu',
     goldenTime: 'Trước khi di chuyển',
     iconName: 'Bone',
-    summary:
-      'Nguyên tắc vàng là bất động khớp trên và khớp dưới ổ gãy ở đúng tư thế hiện tại, hạn chế tối đa di lệch thứ phát.',
+    image: '/images/firstaid-fracture.jpg',
+    imageCaption: 'Nẹp bất động khớp trên và khớp dưới ổ gãy, buộc dây ngoài vị trí gãy',
+    summary: 'Cố định đúng trục giúp giảm đau và tránh tổn thương mạch máu – thần kinh.',
     steps: [
-      {
-        step: 'Đánh giá toàn trạng & vùng gãy',
-        detail: 'Kiểm tra chảy máu, biến dạng chi, mức độ đau và mạch ngoại biên phía dưới ổ gãy.',
-      },
-      {
-        step: 'Chườm lạnh giảm sưng',
-        detail: 'Bọc đá trong khăn sạch chườm nhẹ quanh vùng chấn thương kín 15 phút để giảm đau và phù nề.',
-      },
-      {
-        step: 'Nẹp bất động qua 2 khớp',
-        detail: 'Dùng nẹp gỗ/bìa cứng lót bông gạc, buộc cố định trên và dưới vị trí gãy, không buộc đè lên ổ gãy.',
-      },
-      {
-        step: 'Kiểm tra tuần hoàn đầu chi',
-        detail: 'Quan sát màu sắc đầu ngón tay/chân, độ ấm và cảm giác tê bì sau khi buộc nẹp.',
-      },
+      { step: 'Đánh giá chi gãy', detail: 'Quan sát biến dạng, vết thương hở và mạch đầu chi.' },
+      { step: 'Chườm lạnh giảm sưng', detail: 'Bọc đá trong khăn sạch chườm quanh vùng kín 15 phút.' },
+      { step: 'Nẹp cố định 2 khớp', detail: 'Lót bông gạc, buộc dây phía trên và dưới ổ gãy.' },
+      { step: 'Kiểm tra đầu ngón', detail: 'Đảm bảo đầu ngón tay/chân vẫn hồng ấm, không tê.' },
     ],
     donts: [
-      'Tuyệt đối không tự ý kéo nắn xương gãy hoặc đẩy đầu xương hở vào trong.',
-      'Không di chuyển nạn nhân nghi chấn thương cột sống cổ khi chưa có nẹp chuyên dụng.',
+      'Tuyệt đối không tự kéo nắn xương hay đẩy xương hở vào trong.',
+      'Không di chuyển người nghi chấn thương cột sống cổ.',
     ],
-    callout: 'Với gãy xương hở: ưu tiên phủ gạc vô khuẩn lên đầu xương trước khi cố định.',
+    callout: 'Gãy xương hở: phủ gạc vô khuẩn lên đầu xương trước khi đặt nẹp.',
   },
 ];
 

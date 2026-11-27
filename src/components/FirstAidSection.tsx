@@ -47,7 +47,6 @@ export const FirstAidSection: React.FC = () => {
     return () => clearInterval(interval);
   }, [metronomeOn]);
 
-  // Turn off metronome when switching away from CPR
   useEffect(() => {
     if (selectedId !== 'cpr') setMetronomeOn(false);
   }, [selectedId]);
@@ -57,263 +56,239 @@ export const FirstAidSection: React.FC = () => {
   return (
     <ScrollChapter
       id="so-cuu"
-      className="relative py-24 sm:py-32 bg-[#F4F7FB] clinical-grid"
+      className="relative py-20 sm:py-28 bg-[#F4F7FB] clinical-grid"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <AppleReveal className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D71920]/10 text-[#D71920] text-xs font-bold uppercase tracking-wider mb-4">
-            <HeartPulse className="w-3.5 h-3.5" />
-            Trang chủ • Cẩm nang Sơ cứu Ban đầu
+        {/* Compact Header */}
+        <AppleReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D71920]/10 text-[#D71920] text-xs font-bold uppercase tracking-wider mb-3">
+              <HeartPulse className="w-3.5 h-3.5" />
+              Trang chủ • Hướng dẫn Sơ cứu Trực quan
+            </div>
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#061A36] leading-[1.12]">
+              Sơ cứu qua Hình ảnh.{' '}
+              <span className="text-[#003B73]">Nhanh — Chuẩn — Dễ nhớ.</span>
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#061A36] leading-[1.12]">
-            Biện pháp Sơ cứu Khẩn cấp.
-            <br />
-            <span className="text-[#003B73]">Chuẩn xác trong từng giây vàng.</span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            Mỗi sinh viên Khoa học Sức khỏe GDU là một điểm tựa an toàn cho cộng đồng. Chọn tình
-            huống bên dưới để xem quy trình xử trí chuẩn y khoa và những sai lầm cần tuyệt đối tránh.
-          </p>
+
+          <a
+            href="tel:115"
+            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-[#D71920] hover:bg-[#EF2B32] text-white font-display font-bold text-sm shadow-lg shadow-[#D71920]/25 self-start md:self-auto transition-transform hover:scale-[1.02]"
+          >
+            <PhoneCall className="w-4 h-4" />
+            Gọi Cấp cứu 115
+          </a>
         </AppleReveal>
 
-        {/* Main Interactive Split Layout */}
-        <div className="mt-12 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Scenario Selector */}
-          <AppleReveal delay={0.1} className="lg:col-span-4 space-y-2.5">
-            {FIRST_AID_GUIDES.map((guide) => {
-              const Icon = ICON_MAP[guide.iconName];
-              const isSelected = guide.id === activeGuide.id;
-              return (
-                <button
-                  key={guide.id}
-                  onClick={() => setSelectedId(guide.id)}
-                  className={`w-full text-left p-4 rounded-2xl transition-all duration-300 border flex items-start gap-3.5 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#003B73] text-white border-[#003B73] shadow-xl shadow-[#003B73]/20 scale-[1.01]'
-                      : 'bg-white text-slate-800 border-slate-200/80 hover:border-[#003B73]/30 hover:shadow-md'
-                  }`}
-                >
+        {/* Visual Thumbnail Strip (6 Scenarios with Images) */}
+        <AppleReveal delay={0.08} className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {FIRST_AID_GUIDES.map((guide) => {
+            const Icon = ICON_MAP[guide.iconName];
+            const isSelected = guide.id === activeGuide.id;
+            return (
+              <button
+                key={guide.id}
+                onClick={() => setSelectedId(guide.id)}
+                className={`group rounded-2xl overflow-hidden text-left transition-all duration-300 border cursor-pointer flex flex-col ${
+                  isSelected
+                    ? 'bg-[#003B73] text-white border-[#003B73] shadow-xl shadow-[#003B73]/25 scale-[1.02]'
+                    : 'bg-white text-slate-800 border-slate-200/80 hover:border-[#003B73]/40 hover:shadow-md'
+                }`}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={guide.image}
+                    alt={guide.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                      isSelected
-                        ? 'bg-[#D71920] text-white'
-                        : 'bg-[#003B73]/8 text-[#003B73]'
+                    className={`absolute top-2 left-2 w-7 h-7 rounded-lg flex items-center justify-center shadow-sm ${
+                      isSelected ? 'bg-[#D71920] text-white' : 'bg-white/90 text-[#003B73]'
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4" />
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display font-bold text-sm sm:text-base truncate">
-                        {guide.title}
-                      </h3>
-                    </div>
-                    <p
-                      className={`text-xs mt-0.5 line-clamp-1 ${
-                        isSelected ? 'text-blue-100/85' : 'text-slate-500'
-                      }`}
-                    >
-                      {guide.subtitle}
-                    </p>
-                    <div className="mt-2 inline-flex items-center gap-1.5">
-                      <span
-                        className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                          isSelected
-                            ? 'bg-white/15 text-white'
-                            : guide.urgency === 'Khẩn cấp tối đa'
-                            ? 'bg-[#D71920]/10 text-[#D71920]'
-                            : 'bg-[#003B73]/10 text-[#003B73]'
-                        }`}
-                      >
-                        {guide.urgency}
-                      </span>
-                      <span
-                        className={`text-[11px] font-medium ${
-                          isSelected ? 'text-blue-200' : 'text-slate-400'
-                        }`}
-                      >
-                        • {guide.goldenTime}
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-
-            {/* Emergency Quick Bar */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-[#D71920] to-[#B01218] text-white shadow-lg shadow-[#D71920]/20">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-[11px] uppercase tracking-wider font-semibold text-red-100">
-                    Đường dây nóng Việt Nam
-                  </p>
-                  <p className="font-display font-extrabold text-lg">
-                    Cấp cứu Y tế: 115
-                  </p>
                 </div>
-                <a
-                  href="tel:115"
-                  className="w-11 h-11 rounded-full bg-white text-[#D71920] flex items-center justify-center hover:scale-105 transition-transform shadow-md"
-                  aria-label="Gọi cấp cứu 115"
-                >
-                  <PhoneCall className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-          </AppleReveal>
+                <div className="p-3">
+                  <h3 className="font-display font-bold text-xs sm:text-[13px] leading-snug line-clamp-2">
+                    {guide.title}
+                  </h3>
+                  <span
+                    className={`mt-1 block text-[10px] font-semibold ${
+                      isSelected ? 'text-blue-200' : 'text-[#D71920]'
+                    }`}
+                  >
+                    {guide.goldenTime}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </AppleReveal>
 
-          {/* Right Detailed Protocol Panel */}
-          <div className="lg:col-span-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeGuide.id}
-                initial={{ opacity: 0, y: 18, scale: 0.99 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.99 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_20px_60px_rgba(0,59,115,0.08)] overflow-hidden"
-              >
-                {/* Header Banner */}
-                <div className="p-6 sm:p-8 bg-gradient-to-br from-[#061A36] to-[#003B73] text-white relative overflow-hidden">
-                  <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#D71920]/25 blur-3xl pointer-events-none" />
-                  <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-white/12 border border-white/20 flex items-center justify-center backdrop-blur-sm">
-                        <ActiveIcon className="w-7 h-7 text-[#ff8589]" />
+        {/* Large Visual-First Protocol Showcase */}
+        <div className="mt-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeGuide.id}
+              initial={{ opacity: 0, y: 18, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.99 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-white rounded-3xl border border-slate-200/85 shadow-[0_20px_60px_rgba(0,59,115,0.08)] overflow-hidden grid lg:grid-cols-12"
+            >
+              {/* Left: Big Visual Illustration Column */}
+              <div className="lg:col-span-5 relative bg-[#061A36] flex flex-col justify-between">
+                <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden bg-white">
+                  <img
+                    src={activeGuide.image}
+                    alt={activeGuide.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#061A36]/85 backdrop-blur-md text-white text-xs font-bold">
+                    <Clock className="w-3.5 h-3.5 text-[#ff8589]" />
+                    {activeGuide.goldenTime}
+                  </div>
+                </div>
+
+                {/* Visual Caption Bar */}
+                <div className="p-5 bg-gradient-to-r from-[#061A36] to-[#003B73] text-white">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-[#D71920] flex items-center justify-center shrink-0">
+                        <ActiveIcon className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <div className="flex items-center gap-2 text-xs font-semibold text-blue-200">
-                          <Clock className="w-3.5 h-3.5 text-[#ff8589]" />
-                          Thời gian vàng: {activeGuide.goldenTime}
-                        </div>
-                        <h3 className="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+                        <h3 className="font-display font-extrabold text-lg leading-tight">
                           {activeGuide.title}
                         </h3>
+                        <p className="text-[11px] text-blue-200">{activeGuide.subtitle}</p>
                       </div>
                     </div>
 
-                    {/* Interactive CPR Metronome Button */}
                     {activeGuide.id === 'cpr' && (
                       <button
                         onClick={() => setMetronomeOn((prev) => !prev)}
-                        className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold shrink-0 transition-all cursor-pointer ${
                           metronomeOn
-                            ? 'bg-[#D71920] text-white shadow-lg shadow-[#D71920]/40'
+                            ? 'bg-[#D71920] text-white shadow-lg'
                             : 'bg-white text-[#003B73] hover:bg-blue-50'
                         }`}
                       >
                         {metronomeOn ? (
                           <>
-                            <Square className="w-3.5 h-3.5 fill-current" />
-                            Dừng nhịp ({beatCount}/30)
+                            <Square className="w-3 h-3 fill-current" />
+                            {beatCount}/30
                           </>
                         ) : (
                           <>
-                            <Play className="w-3.5 h-3.5 fill-current" />
-                            Tập nhịp ép tim 110 BPM
+                            <Play className="w-3 h-3 fill-current" />
+                            110 BPM
                           </>
                         )}
                       </button>
                     )}
                   </div>
 
-                  <p className="relative z-10 mt-4 text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl">
-                    {activeGuide.summary}
+                  <p className="mt-3 text-xs text-blue-100/90 leading-relaxed border-t border-white/15 pt-2.5">
+                    {activeGuide.imageCaption}
                   </p>
 
-                  {/* Live Visual Metronome Bar */}
                   {activeGuide.id === 'cpr' && metronomeOn && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      className="relative z-10 mt-5 p-3.5 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between gap-4"
+                      className="mt-3 p-2.5 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5">
                         <motion.div
                           key={beatCount}
-                          initial={{ scale: 1.35 }}
+                          initial={{ scale: 1.4 }}
                           animate={{ scale: 1 }}
-                          transition={{ duration: 0.25 }}
-                          className="w-4 h-4 rounded-full bg-[#EF2B32] shadow-[0_0_16px_#EF2B32]"
+                          transition={{ duration: 0.2 }}
+                          className="w-3.5 h-3.5 rounded-full bg-[#EF2B32] shadow-[0_0_12px_#EF2B32]"
                         />
-                        <span className="text-xs sm:text-sm font-semibold">
-                          Ép mạnh — Nhả hoàn toàn • Nhịp thứ{' '}
-                          <strong className="text-[#ff8589]">{beatCount}</strong> / 30
+                        <span className="text-xs font-semibold">
+                          Ép mạnh — Nhả hoàn toàn • Nhịp{' '}
+                          <strong className="text-[#ff8589]">{beatCount}</strong>/30
                         </span>
                       </div>
-                      <span className="text-xs text-blue-200 font-mono">110 BPM</span>
+                      <span className="text-[11px] font-mono text-blue-200">110 BPM</span>
                     </motion.div>
                   )}
                 </div>
+              </div>
 
-                {/* 4-Step Protocol */}
-                <div className="p-6 sm:p-8">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#003B73] mb-4 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#003B73]" />
-                    Quy trình 4 bước thực hiện chuẩn
-                  </h4>
-                  <div className="grid sm:grid-cols-2 gap-4">
+              {/* Right: Scannable 4-Step Visual Grid + Quick Warnings */}
+              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#003B73] flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#003B73]" />
+                      4 Bước thực hiện nhanh
+                    </h4>
+                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D71920]/10 text-[#D71920]">
+                      {activeGuide.urgency}
+                    </span>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-3.5">
                     {activeGuide.steps.map((s, idx) => (
                       <div
                         key={s.step}
-                        className="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200/70 hover:border-[#003B73]/25 transition-colors"
+                        className="p-4 rounded-2xl bg-[#F4F7FB] border border-slate-200/75 hover:border-[#003B73]/30 transition-colors"
                       >
-                        <div className="flex items-center gap-2.5 mb-2">
-                          <span className="w-7 h-7 rounded-full bg-[#003B73] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+                        <div className="flex items-center gap-2.5 mb-1.5">
+                          <span className="w-7 h-7 rounded-xl bg-[#003B73] text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
                             0{idx + 1}
                           </span>
                           <h5 className="font-display font-bold text-sm text-[#061A36]">
                             {s.step}
                           </h5>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                           {s.detail}
                         </p>
                       </div>
                     ))}
                   </div>
+                </div>
 
-                  {/* Callout + Don'ts */}
-                  <div className="mt-6 grid sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-red-50/90 border border-red-200/70">
-                      <h5 className="text-xs font-bold uppercase tracking-wider text-[#D71920] flex items-center gap-1.5 mb-2.5">
-                        <XCircle className="w-4 h-4" />
-                        Tuyệt đối tránh
-                      </h5>
-                      <ul className="space-y-2">
-                        {activeGuide.donts.map((dont) => (
-                          <li
-                            key={dont}
-                            className="text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D71920] mt-2 shrink-0" />
-                            <span>{dont}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                {/* Compact Don'ts + Key Note */}
+                <div className="mt-6 grid sm:grid-cols-2 gap-3.5">
+                  <div className="p-4 rounded-2xl bg-red-50/90 border border-red-200/70">
+                    <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#D71920] flex items-center gap-1.5 mb-2">
+                      <XCircle className="w-4 h-4" />
+                      Tuyệt đối tránh
+                    </h5>
+                    <ul className="space-y-1.5">
+                      {activeGuide.donts.map((dont) => (
+                        <li
+                          key={dont}
+                          className="text-xs text-slate-700 leading-snug flex items-start gap-2"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#D71920] mt-1.5 shrink-0" />
+                          <span>{dont}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                    <div className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200/70 flex flex-col justify-between">
-                      <div>
-                        <h5 className="text-xs font-bold uppercase tracking-wider text-[#003B73] flex items-center gap-1.5 mb-2">
-                          <AlertTriangle className="w-4 h-4" />
-                          Ghi nhớ lâm sàng
-                        </h5>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                          {activeGuide.callout}
-                        </p>
-                      </div>
-                      <p className="mt-3 text-[11px] text-slate-500">
-                        * Nội dung mang tính giáo dục sơ cứu ban đầu cho sinh viên GDU. Luôn gọi 115
-                        trong tình huống đe dọa tính mạng.
-                      </p>
-                    </div>
+                  <div className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200/70">
+                    <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#003B73] flex items-center gap-1.5 mb-2">
+                      <AlertTriangle className="w-4 h-4" />
+                      Lưu ý vàng
+                    </h5>
+                    <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                      {activeGuide.callout}
+                    </p>
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </ScrollChapter>
