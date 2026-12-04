@@ -9,6 +9,7 @@ import { StrokeCampaignSection } from './components/StrokeCampaignSection';
 import { OralAndCommunitySection } from './components/OralAndCommunitySection';
 import { Footer } from './components/Footer';
 import { ChatBubble, openNotebookLMChat } from './components/ChatBubble';
+import { BackgroundMusic } from './components/BackgroundMusic';
 
 export default function App() {
   // Initialize Apple-like silky smooth momentum scrolling via Lenis
@@ -47,6 +48,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <BackgroundMusic />
       <ChatBubble />
     </div>
   );

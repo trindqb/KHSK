@@ -36,18 +36,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenChat }) => {
       ref={heroRef}
       className="relative min-h-[94vh] flex items-center overflow-hidden bg-[#061A36] text-white pt-24 pb-16"
     >
-      {/* Full-bleed Doctor Caring for Patient Banner Image */}
+      {/* Full-bleed Looping Hero Video Banner */}
       <motion.div
         style={{ scale: bgScale }}
         className="absolute inset-0 pointer-events-none"
       >
-        <img
-          src="/images/hero-doctor-care.jpg"
-          alt="Bác sĩ chăm sóc bệnh nhân — Khoa Khoa học Sức khỏe Đại học Gia Định"
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/images/hero-doctor-care.jpg"
           className="w-full h-full object-cover object-center"
-        />
+        >
+          <source src="/media/hero-video.mp4" type="video/mp4" />
+        </video>
         {/* Crisp GDU Navy Cinematic Gradient Overlay for High-Contrast Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#061A36]/95 via-[#061A36]/78 to-[#003B73]/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061A36]/92 via-[#061A36]/72 to-[#003B73]/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#061A36] via-transparent to-[#061A36]/45" />
       </motion.div>
 
